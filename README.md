@@ -87,8 +87,11 @@
 
 - APIs activades: **Google Calendar API**.
 - Àmbits de la pantalla de consentiment: `calendar.events`, `calendar.readonly` (més `openid`/`email`).
-- Usuaris de prova: el compte del propietari. Per obrir l'app a altres persones caldria publicar-la i passar la
-  verificació de Google (àmbits sensibles de Calendar).
+- **Usuaris de prova** (mode "Testing"): només hi poden entrar els comptes de la llista de *Google Auth Platform →
+  Públic → Usuaris de prova* (màxim 100). Per donar accés a algú: afegir-hi el seu correu de Google i desar; no cal
+  tocar res a Supabase ni a Vercel. Cada usuari té les seves pròpies dades (RLS); no es comparteix res entre comptes.
+  Llista actual: el propietari i 1 amic. Per obrir-la a tothom caldria publicar l'app i passar la verificació de
+  Google (àmbits sensibles de Calendar).
 - Client OAuth — orígens autoritzats: `http://localhost:3101` i `https://tempo-weld-nine.vercel.app`.
   URI de redirecció: `https://irkzvtnrofzbivolqwji.supabase.co/auth/v1/callback`,
   `http://localhost:3101/api/google/callback` i `https://tempo-weld-nine.vercel.app/api/google/callback`.
@@ -521,3 +524,6 @@ Per rebre'ls en un dispositiu: obre Tempo (a l'iPhone, **des de la icona de la p
 - Domini de producció anotat (`https://tempo-weld-nine.vercel.app`); app instal·lada al mòbil i a l'ordinador.
 - Vista mensual (ordinador): els elements amb hora també es mostren com a tira de color de la categoria (abans
   eren un punt i text); les tasques conserven el cercle.
+
+### 2026-11-26
+- Afegit un segon usuari de prova a Google Cloud (accés d'un amic). Documentat com donar accés a altres comptes.
