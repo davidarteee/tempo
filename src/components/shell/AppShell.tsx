@@ -2,7 +2,7 @@
 import { useEffect, useMemo, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, CheckCircle2, Settings, Sun, Plus, CalendarPlus, ListPlus } from "lucide-react";
+import { CalendarDays, CheckCircle2, Settings, Sun, Plus } from "lucide-react";
 import { AuthGate, useAuth } from "./AuthGate";
 import { DataProvider, useStore } from "@/lib/data/store";
 import { closeEditor, hydrateUI, openEditor, setDate, setQuickCreate, useUI, applyTheme, getUI } from "@/lib/ui/state";
@@ -10,7 +10,6 @@ import { EventEditor } from "../editors/EventEditor";
 import { TaskEditor } from "../editors/TaskEditor";
 import { DialogHost, Toaster } from "../ui/feedback";
 import { ScheduleHost } from "../tasks/ScheduleSheet";
-import { Sheet } from "../ui/Sheet";
 import { SyncIndicator } from "./SyncIndicator";
 import { MiniMonth } from "../calendar/MiniMonth";
 import { taskViews } from "@/lib/data/tasks";
@@ -18,6 +17,7 @@ import { TaskRow } from "../tasks/TaskRow";
 import { useTodayKey } from "@/lib/ui/hooks";
 import { cn } from "@/lib/cn";
 import { ReminderScheduler } from "./ReminderScheduler";
+import { QuickCreate } from "./QuickCreate";
 import { GoogleAutoSync } from "./GoogleAutoSync";
 import { ThemeToggle } from "./ThemeToggle";
 import { InstallSidebarButton } from "./InstallBanner";
@@ -175,32 +175,6 @@ function EditorHost() {
   );
 }
 
-function QuickCreate() {
-  const open = useUI((s) => s.quickCreate);
-  const date = useUI((s) => s.date);
-  const path = usePathname();
-  const today = useTodayKey();
-  const day = path.startsWith("/calendar") ? date : today;
-  return (
-    <Sheet open={open} size="sm" label="Crear" onClose={() => setQuickCreate(false)}>
-      <div className="grid grid-cols-2 gap-3 p-4 pb-[calc(env(safe-area-inset-bottom)+20px)]">
-        <button
-          onClick={() => openEditor({ type: "event", mode: "create", initial: { startDay: day, endDay: day } })}
-          className="flex flex-col items-center gap-2 rounded-2xl bg-surface p-5 text-[15px] font-medium transition-colors active:bg-fill"
-          data-autofocus
-        >
-          <CalendarPlus className="size-7 text-accent" />
-          Esdeveniment
-        </button>
-        <button onClick={() => openEditor({ type: "task", mode: "create", initial: path.startsWith("/tasks") ? {} : { scheduled_date: day } })} className="flex flex-col items-center gap-2 rounded-2xl bg-surface p-5 text-[15px] font-medium transition-colors active:bg-fill">
-          <ListPlus className="size-7 text-accent" />
-          Tasca
-        </button>
-      </div>
-    </Sheet>
-  );
-}
-
 /** N: nou esdeveniment · T: nova tasca · Esc: tanca */
 function GlobalShortcuts() {
   const path = usePathname();
@@ -212,9 +186,9 @@ function GlobalShortcuts() {
       if (e.key.toLowerCase() === "n") {
         e.preventDefault();
         openEditor({ type: "event", mode: "create", initial: path.startsWith("/calendar") ? { startDay: date, endDay: date } : undefined });
-      } else if (e.key.toLowerCase() === "t" && !path.startsWith("/calendar")) {
+      } else if (e.key.toLowerCase() === "t") {
         e.preventDefault();
-        openEditor({ type: "task", mode: "create" });
+        openEditor({ type: "task", mode: "create", initial: path.startsWith("/calendar") ? { scheduled_date: date } : undefined });
       } else if (e.key === "Escape") closeEditor();
     };
     window.addEventListener("keydown", onKey);

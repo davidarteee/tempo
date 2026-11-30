@@ -182,7 +182,13 @@ sense data (a la safata) i, quan rep una data, apareix automàticament al calend
 - Els elements que se solapen es col·loquen en columnes perquè sempre siguin llegibles.
 - A la vista mensual (ordinador), tots els elements es mostren com una **tira del color de la seva categoria**
   (amb l'hora a la dreta si en tenen); les tasques porten a més un **cercle** per distingir-les dels esdeveniments.
-- **Clic en un espai buit** → nou esdeveniment a aquella hora.
+- **Clic en un espai buit** (hora, carril de tot el dia o dia del mes) → menú per triar **Nou esdeveniment** (`E`)
+  o **Nova tasca** (`T`), amb el dia i l'hora ja posats. Al mòbil, el botó **+** fa el mateix.
+- **Vista diària (ordinador):** panell lateral **Tasques del dia** amb barra de progrés, afegir ràpid, pendents
+  a dalt i fetes a baix (amb subtasques i hora). Les tasques sense hora no ocupen el carril de tot el dia.
+- **Vista mensual (ordinador):** a cada dia, comptador de tasques fetes/totals; els elements s'ordenen
+  esdeveniments → tasques pendents → tasques fetes; hi caben tantes tires com permet la pantalla, i **"N més"**
+  obre un desplegable amb tot el dia (i *Obre el dia*).
 - **Arrossegar** per moure (entre hores, entre dies o cap al carril de tot el dia) i **estirar la vora inferior**
   per canviar la durada. Al mòbil, mantén premut un moment per començar a arrossegar.
 - Navegació amb fletxes, botó "Avui", mini calendari lateral i lliscament horitzontal al mòbil.
@@ -232,7 +238,7 @@ sense data (a la safata) i, quan rep una data, apareix automàticament al calend
 | Tecla | Acció |
 |---|---|
 | `N` | Nou esdeveniment |
-| `T` | Nova tasca |
+| `T` | Nova tasca (al calendari, per al dia seleccionat) |
 | `D` `S` `M` `A` `L` | Vista dia / setmana / mes / any / llista |
 | `←` `→` | Anterior / següent |
 | `.` | Anar a avui |
@@ -527,3 +533,10 @@ Per rebre'ls en un dispositiu: obre Tempo (a l'iPhone, **des de la icona de la p
 
 ### 2026-11-26
 - Afegit un segon usuari de prova a Google Cloud (accés d'un amic). Documentat com donar accés a altres comptes.
+
+### 2026-11-30
+- Clic al calendari (ordinador): menú per triar esdeveniment o tasca, amb dia/hora del clic (`QuickCreate.tsx`).
+- Vista diària: panell lateral de tasques del dia (`DayTasksPanel.tsx`).
+- Vista mensual: capacitat segons l'alçada de la pantalla, ordre esdeveniments → pendents → fetes, comptador de
+  tasques per dia i desplegable "N més".
+- Carril de tot el dia: esdeveniments primer, tasques fetes al final.

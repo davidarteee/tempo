@@ -26,12 +26,20 @@ export type EditorState =
   | { type: "task"; mode: "edit"; taskId: string; occurrenceKey: string | null }
   | null;
 
+/** Context de "crear" (on s'ha clicat): dia, hora opcional i posició per al menú a l'ordinador */
+export interface QuickCreateCtx {
+  day?: string;
+  minutes?: number | null;
+  allDay?: boolean;
+  anchor?: { x: number; y: number };
+}
+
 interface UIState {
   prefs: Prefs;
   editor: EditorState;
   view: CalendarView;
   date: string;
-  quickCreate: boolean;
+  quickCreate: QuickCreateCtx | null;
 }
 
 const DEFAULT_PREFS: Prefs = { theme: "system", weekStart: 1, showCompleted: true, defaultDuration: 60, defaultReminders: [] };
@@ -52,7 +60,7 @@ function loadView(): CalendarView {
   return window.matchMedia("(min-width: 768px)").matches ? "week" : "day";
 }
 
-let state: UIState = { prefs: DEFAULT_PREFS, editor: null, view: "week", date: "2000-01-01", quickCreate: false };
+let state: UIState = { prefs: DEFAULT_PREFS, editor: null, view: "week", date: "2000-01-01", quickCreate: null };
 let hydrated = false;
 const listeners = new Set<() => void>();
 
@@ -114,7 +122,7 @@ export function setDate(date: string) {
 }
 
 export function openEditor(editor: EditorState) {
-  set({ editor, quickCreate: false });
+  set({ editor, quickCreate: null });
 }
 
 export function closeEditor() {
@@ -122,5 +130,10 @@ export function closeEditor() {
 }
 
 export function setQuickCreate(open: boolean) {
-  set({ quickCreate: open });
+  set({ quickCreate: open ? {} : null });
+}
+
+/** Pregunta si es vol crear un esdeveniment o una tasca en el punt clicat */
+export function openQuickCreate(ctx: QuickCreateCtx) {
+  set({ quickCreate: ctx });
 }

@@ -15,6 +15,7 @@ import { MonthView } from "./MonthView";
 import { YearView } from "./YearView";
 import { AgendaView } from "./AgendaView";
 import { WeekStrip } from "./WeekStrip";
+import { DayTasksPanel } from "./DayTasksPanel";
 import { cn } from "@/lib/cn";
 
 const VIEWS: { value: CalendarView; label: string; short: string; key: string }[] = [
@@ -154,9 +155,19 @@ export function CalendarScreen() {
 function DayView({ date, desktop }: { date: string; desktop: boolean }) {
   const items = useItems(date, date);
   const days = useMemo(() => [date], [date]);
+  if (desktop) {
+    // A l'ordinador: les tasques sense hora van al panell lateral (no ocupen el carril de tot el dia)
+    const gridItems = items.filter((i) => !(i.kind === "task" && i.allDay));
+    return (
+      <div className="flex min-h-0 flex-1">
+        <TimeGrid key={date} days={days} items={gridItems} showHeader={false} />
+        <DayTasksPanel day={date} items={items} />
+      </div>
+    );
+  }
   return (
     <>
-      {!desktop && <WeekStrip date={date} />}
+      <WeekStrip date={date} />
       <TimeGrid key={date} days={days} items={items} showHeader={false} />
     </>
   );

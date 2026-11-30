@@ -69,7 +69,12 @@ export function layoutAllDay(items: CalendarItem[], days: string[]): { laned: La
   const laneEnds: number[] = [];
   const sorted = items
     .filter((i) => i.allDay && i.startDay <= last && i.endDay >= first)
-    .sort((a, b) => (a.startDay < b.startDay ? -1 : a.startDay > b.startDay ? 1 : occurrenceUtils.dayDiff(b.startDay, b.endDay) - occurrenceUtils.dayDiff(a.startDay, a.endDay)));
+    .sort((a, b) => {
+      if (a.startDay !== b.startDay) return a.startDay < b.startDay ? -1 : 1;
+      const len = occurrenceUtils.dayDiff(b.startDay, b.endDay) - occurrenceUtils.dayDiff(a.startDay, a.endDay);
+      if (len) return len;
+      return itemRank(a) - itemRank(b) || a.title.localeCompare(b.title);
+    });
   for (const it of sorted) {
     const s = it.startDay < first ? first : it.startDay;
     const e = it.endDay > last ? last : it.endDay;
@@ -81,4 +86,10 @@ export function layoutAllDay(items: CalendarItem[], days: string[]): { laned: La
     res.push({ item: it, startCol, span, lane, clippedStart: it.startDay < first, clippedEnd: it.endDay > last });
   }
   return { laned: res, lanes: laneEnds.length };
+}
+
+/** Ordre visual dins d'un dia: esdeveniments, tasques pendents, tasques fetes */
+export function itemRank(i: CalendarItem): number {
+  if (i.kind === "event") return 0;
+  return i.completed ? 2 : 1;
 }

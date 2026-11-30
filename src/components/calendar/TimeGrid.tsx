@@ -13,7 +13,7 @@ import { layoutAllDay, layoutDay, type PositionedItem } from "./layout";
 import { eventStyle, taskStyle } from "./itemStyle";
 import { dragHandle } from "@/lib/ui/drag";
 import { moveWithScope, resizeWithScope, toggleComplete } from "@/lib/ui/actions";
-import { openEditor, setDate, setView, useUI } from "@/lib/ui/state";
+import { openEditor, openQuickCreate, setDate, setView, useUI } from "@/lib/ui/state";
 import { fmt, fmtTime, parseDayKey, capitalize, minutesToTime } from "@/lib/time/dates";
 import { useNow, useTodayKey } from "@/lib/ui/hooks";
 import { cn } from "@/lib/cn";
@@ -101,7 +101,7 @@ export function TimeGrid({ days, items, showHeader }: { days: string[]; items: C
                 data-drop="day"
                 data-day={d}
                 onClick={(e) => {
-                  if (e.target === e.currentTarget) openEditor({ type: "event", mode: "create", initial: { all_day: true, startDay: d, endDay: d } });
+                  if (e.target === e.currentTarget) openQuickCreate({ day: d, allDay: true, anchor: { x: e.clientX, y: e.clientY } });
                 }}
                 className={cn("h-full data-[drop-over]:bg-accent-soft", i > 0 && "border-l border-separator")}
               />
@@ -154,9 +154,7 @@ const DayColumn = memo(function DayColumn({ day, positioned, isToday, now, first
     if (e.target !== e.currentTarget) return;
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const min = Math.floor((e.clientY - rect.top) / PPM / 30) * 30;
-    const start = parseDayKey(day);
-    start.setMinutes(min);
-    openEditor({ type: "event", mode: "create", initial: { all_day: false, start, end: null, startDay: day, endDay: day } });
+    openQuickCreate({ day, minutes: min, anchor: { x: e.clientX, y: e.clientY } });
   };
 
   return (
